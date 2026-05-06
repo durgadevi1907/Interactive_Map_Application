@@ -1,0 +1,94 @@
+/* html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.left-pane {
+  width: 350px;
+  min-width: 350px;    
+  flex-shrink: 0;      
+  position: relative; 
+  z-index: 2;          
+  
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  background: white;   
+  height: 100%;
+}
+
+.right-pane {
+  flex-grow: 1;
+  position: relative;  
+  z-index: 1;
+  height: 100%;        
+
+@media (max-width: 768px) {
+  .app-layout { 
+    flex-direction: column; 
+  }
+  .left-pane { 
+    width: 100%; 
+    height: 40%;       
+    min-width: 0;      
+  }
+  .right-pane { 
+    flex-grow: 1; 
+    height: 60%; 
+  }
+}
+}
+ */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.left-pane {
+  width: 350px;
+  min-width: 350px;    
+  flex-shrink: 0;      
+  position: relative; 
+  z-index: 2;          
+  box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+  background: white;   
+  height: 100%;
+  transition: transform 0.3s ease; 
+}
+.right-pane {
+  flex-grow: 1;        
+  position: relative;  
+  z-index: 1;
+  height: 100%;        
+  min-width: 0;        
+}
+@media (max-width: 768px) {
+  .app-layout { 
+    flex-direction: column; 
+  }
+  .left-pane { 
+    width: 100%; 
+    height: 40%;       
+    min-width: 0;      
+  }
+  .right-pane { 
+    flex-grow: 1; 
+    height: 60%; 
+    width: 100%;       
+  }
+}

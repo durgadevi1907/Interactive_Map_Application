@@ -1,0 +1,166 @@
+
+<div class="sidebar-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Find a Place</mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content class="content-box">      
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Search Area, City or State</mat-label>
+        <input type="text"
+               matInput
+               [formControl]="searchControl"
+               [matAutocomplete]="auto"
+               (keydown.enter)="onManualSearch()">
+        
+        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelect($event.option.value)">
+          <mat-option *ngFor="let place of suggestions" [value]="place">
+            <span class="place-title">{{ place.display_name.split(',')[0] }}</span>
+            <span class="place-detail">{{ place.display_name }}</span>
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <div class="button-row">
+        <button mat-raised-button 
+                color="primary" 
+                (click)="onManualSearch()" 
+                [disabled]="!searchControl.value || isLoading">
+          <span *ngIf="!isLoading">Search</span>
+          <span *ngIf="isLoading">Searching...</span>
+        </button>
+
+        <button mat-stroked-button color="accent" (click)="onLocateMe()">
+          <mat-icon>my_location</mat-icon>
+        </button>
+      </div>
+
+<div class="filter-row">
+  <ng-container *ngFor="let cat of categories">
+    <button mat-stroked-button 
+            *ngIf="!cat.isDeleted" 
+            (click)="onfilter(cat.query)">
+      {{ cat.label }}
+    </button>
+  </ng-container>
+</div>
+<hr>
+    </mat-card-content>
+  </mat-card>
+
+<div class="upload-container">
+  <input #fileinput type="file" accept=".json" (change)="onfileupload($event)" hidden />
+
+  <div class="drop-zone" (click)="fileinput.click()"  *ngIf="uploadedlocations.length === 0" matRipple >
+    <div class="icon-wrapper">
+      <mat-icon>cloud_upload</mat-icon>
+    </div>
+    <div class="text-wrapper">
+      <span class="title">Click to Upload File</span>
+      <span class="subtitle">or drag and drop file here</span>
+    </div>
+  </div>
+
+  <div class="file-success" *ngIf="uploadedlocations.length > 0">
+    <div class="file-info">
+      <mat-icon class="file-icon">description</mat-icon>
+      <div class="file-details">
+        <span class="file-name">Locations Loaded</span>
+        <span class="file-count">{{ uploadedlocations.length }} records found</span>
+      </div>
+    </div>
+    <button mat-icon-button color="warn" (click)="clearUploads()" matTooltip="Remove File">
+  <mat-icon>delete</mat-icon>
+</button>
+  </div>
+
+  <div class="progress-bar" *ngIf="false"> <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+     <span>Processing...</span>
+  </div>
+</div>
+  <mat-card class="data-card" *ngIf="nearbylist.length > 0" >
+  <mat-card-header>
+    <mat-card-title >
+      Nearby Results ({{nearbylist.length}})
+    </mat-card-title> 
+  </mat-card-header>
+  
+  <mat-card-content>
+    <div class="button-row-saved" style="margin-bottom: 10px;">
+      <button mat-flat-button color="warn" (click)="onAddAllNearby()">
+        <mat-icon>playlist_add</mat-icon> Add All</button>
+
+      <button mat-mini-fab color="primary" (click)="onShowAllNearby()" style="flex: 1;">
+        <mat-icon>visibility</mat-icon> </button>
+
+      <button mat-mini-fab color="primary" (click)="onHideAllNearby()" style="flex: 1;">
+        <mat-icon>visibility_off</mat-icon> </button>
+    </div>
+
+    <div class="location-list nearby-list" >
+      
+      <div *ngFor="let loc of nearbylist" class="list-item" (click)="onOptionSelect(loc)">
+        <div class="list-info">
+          <span class="list-title">{{ loc.name }}</span>
+          <span class="list-coords" style="font-size: 10px;">{{ loc.address }}</span>
+        </div>
+        
+        <button mat-icon-button color="primary" (click)="requestadd.emit(loc); $event.stopPropagation()">
+          <mat-icon>bookmark_add</mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card class="data-card">
+  <mat-card-header>
+     <mat-card-title>Saved Locations</mat-card-title>
+  </mat-card-header>
+    
+    <mat-card-content>
+      <div class="button-row-saved">
+        <button mat-flat-button 
+        color="warn" 
+        (click)="onsavecurrent()" 
+        [disabled]="!incominglocation">
+        <mat-icon>bookmark_add</mat-icon> Add
+        </button>
+
+        <button mat-mini-fab color="primary" (click)="onshowall()" style="flex: 1;" [disabled]="locationlist.length === 0">
+          <mat-icon>visibility</mat-icon> 
+        </button>
+
+        <button mat-mini-fab color="primary" (click)="onhideall()" style="flex: 1;" [disabled]="locationlist.length === 0">
+        <mat-icon>visibility_off</mat-icon> 
+      </button>
+      <button mat-raised-button color="accent" style="margin-left:auto" (click)="onNearSaved()">
+    NEAR
+  </button>
+  <button mat-icon-button color="warn" (click)="onDeleteAllSaved()" style="margin-left: auto;" matTooltip="Delete All Saved Locations" 
+       [disabled]="locationlist.length === 0">
+       <mat-icon>delete_sweep</mat-icon> </button>
+   
+      </div>
+
+      <div class="location-list saved-list">
+        <div *ngIf="locationlist.length === 0" class="empty-state">
+          No locations added yet.
+        </div>
+        
+        <div *ngFor="let loc of locationlist" class="list-item" (click)="onselectsaved(loc)" matTooltip="click to view on map ">
+          <div class="list-info">
+            <span class="list-title">{{ loc.name }}</span>
+            <span class="list-coords" style="font-size: 10px; color: #555;">{{ loc.address || loc.name}}</span>
+          </div>    
+          <button mat-icon-button color="warn" (click)="ondelete(loc.id) ; $event.stopPropagation();">
+            <mat-icon>delete</mat-icon>
+          </button>
+          
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

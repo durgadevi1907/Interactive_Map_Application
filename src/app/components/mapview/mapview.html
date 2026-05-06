@@ -1,0 +1,133 @@
+<div class="map-wrapper">
+  <button mat-icon-button
+          color="primary"
+          class="settings-btn"
+          (click)="togglesettings()">
+    <mat-icon>settings</mat-icon>
+  </button>
+
+  <mat-card class="settings-panel" [class.open]="isshowsettings">
+    <mat-card-header>
+      <mat-card-title>Map Settings</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Map Type</mat-label>
+        <mat-select [(ngModel)]="currentstyle" (selectionChange)="applystyle()">
+          <mat-option value="street">Street</mat-option>
+          <mat-option value="satellite">Satellite</mat-option>
+          <mat-option value="hybrid">Hybrid</mat-option>
+          <mat-option value="terrain">Terrain</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" *ngIf="currentstyle === 'street'">
+        <mat-label>Theme</mat-label>
+        <mat-select [(ngModel)]="currenttheme" (selectionChange)="applystyle()">
+          <mat-option value="light">Light</mat-option>
+          <mat-option value="dark">Dark</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="toggle-group">
+        <mat-slide-toggle
+          *ngIf="currentstyle === 'hybrid' || currentstyle === 'terrain'"
+          [(ngModel)]="showlabels"
+          (change)="applystyle()">Show Labels
+        </mat-slide-toggle>
+
+        <mat-slide-toggle
+          [(ngModel)]="scrollZoomEnabled"
+          (change)="toggleScrollZoom()">Enable Scroll Zoom
+        </mat-slide-toggle>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="mgmt-section">
+        <p class="section-label">Manage Categories</p>
+        <div class="scroll-list">
+          <div *ngFor="let cat of categories" class="mgmt-row">
+            <span *ngIf="!cat.isDeleted">{{ cat.label }}</span>
+            <button mat-icon-button color="warn" size="small" *ngIf="!cat.isDeleted" (click)="onDeleteCategory(cat.label)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="add-cat-row">
+          <input #newCat type="text" placeholder="New category...">
+          <button mat-flat-button color="primary" (click)="onAddCategory(newCat.value); newCat.value=''">Add</button>
+        </div>
+      </div>
+
+<mat-divider></mat-divider>
+
+<div class="mgmt-section trash">
+  <div class="trash-header">
+    <p class="section-label trash-text">Trash Bin</p>
+    
+    <div class="bulk-actions" *ngIf="hasItemsInActiveTab()">
+      <button mat-button color="primary" class="small-btn" (click)="onRestoreAll()">
+        <mat-icon>restore_page</mat-icon> Restore All
+      </button>
+      
+      <button mat-button color="warn" class="small-btn" (click)="onPermanentDeleteAll()">
+        <mat-icon>delete_forever</mat-icon> Empty
+      </button>
+    </div>
+  </div>
+
+  <div class="trash-tabs">
+    <button mat-stroked-button 
+            [class.active-tab]="trashTab === 'locations'" 
+            (click)="trashTab = 'locations'">
+      Locations ({{trashedList.length}})
+    </button>
+    <button mat-stroked-button 
+            [class.active-tab]="trashTab === 'categories'" 
+            (click)="trashTab = 'categories'">
+      Categories ({{getDeletedCategories().length}})
+    </button>
+  </div>
+  
+  <div class="scroll-list">
+    <ng-container *ngIf="trashTab === 'locations'">
+      <div *ngIf="trashedList.length === 0" class="empty-trash-msg">No locations in trash.</div>
+      <div *ngFor="let loc of trashedList" class="mgmt-row trashed-item">
+        <span class="truncate">{{ loc.name }}</span>
+        <div class="action-btns">
+          <button mat-icon-button color="primary" (click)="onRestore(loc.id)" matTooltip="Restore">
+            <mat-icon>restore</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="onPermanentDeleteLoc(loc.id)" matTooltip="Delete Permanently">
+            <mat-icon>delete_forever</mat-icon>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="trashTab === 'categories'">
+      <div *ngIf="getDeletedCategories().length === 0" class="empty-trash-msg">No categories in trash.</div>
+      <div *ngFor="let cat of categories">
+        <div *ngIf="cat.isDeleted" class="mgmt-row trashed-item cat-trash">
+          <span>{{ cat.label }}</span>
+          <div class="action-btns">
+            <button mat-icon-button color="primary" (click)="onAddCategory(cat.label)" matTooltip="Restore">
+              <mat-icon>restore</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="onPermanentDeleteCat(cat.label)" matTooltip="Delete Permanently">
+              <mat-icon>delete_forever</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+    </mat-card-content>
+  </mat-card>
+
+  <div id="map"></div>
+</div>

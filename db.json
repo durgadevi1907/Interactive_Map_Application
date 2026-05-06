@@ -1,0 +1,212 @@
+{
+  "locations": [
+    {
+      "id": "1774183662181",
+      "name": "Virudhunagar Hindu Nadars Senthikumara Nadar College (Autonomous)",
+      "address": "Virudhunagar Hindu Nadars Senthikumara Nadar College (Autonomous), Srivilliputhur - Sivakasi - Virudhunagar - Aruppukottai - Narikudi - Parthibanur Road, Palavanatham, Virudhunagar, Tamil Nadu, 625001, India",
+      "lat": 9.5775127,
+      "lng": 77.974046,
+      "type": "school",
+      "isDeleted": false
+    },
+    {
+      "id": "1775910130109",
+      "name": "Periya Vallikulam",
+      "address": "Periya Vallikulam, Aruppukkottai, Virudhunagar, Tamil Nadu, 626003, India",
+      "lat": 9.5562899,
+      "lng": 77.9710758,
+      "type": "other",
+      "isDeleted": false
+    },
+    {
+      "id": "1776005971270",
+      "name": "CSI girls Higher Secondary School",
+      "address": "CSI girls Higher Secondary School, Cross street, Aruppukkottai, Virudhunagar, Tamil Nadu, 626100, India",
+      "lat": 9.5188278809209,
+      "lng": 78.0976381,
+      "type": "school",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.7465490535010894",
+      "name": "M.S.R Hospital",
+      "address": "M.S.R Hospital, Jothi ramalinga puram st, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5090381,
+      "lng": 78.0910385,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.9662546779119018",
+      "name": "Meera Hospital",
+      "address": "Meera Hospital, Trichy - Madurai - Tuticorin Road (Old NH45B), Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5143291,
+      "lng": 78.0943066,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.14416530211481837",
+      "name": "Kamali Hospital",
+      "address": "Kamali Hospital, Thanga saalai veethi, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5084774,
+      "lng": 78.0971319,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.8636061924170696",
+      "name": "Sankar Hospital",
+      "address": "Sankar Hospital, SBK College Road, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5095614,
+      "lng": 78.0975468,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.26795019834239797",
+      "name": "Manimalar Maternity Hospital",
+      "address": "Manimalar Maternity Hospital, SBK College Road, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5105955,
+      "lng": 78.0968013,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.21207491251930977",
+      "name": "Gomathi Hospital",
+      "address": "Gomathi Hospital, South Car Street - Bus Stand Road, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5073469,
+      "lng": 78.0926912,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.0065886303846636185",
+      "name": "Amar Speciality Hospital",
+      "address": "Amar Speciality Hospital, Srivilliputhur - Sivakasi - Virudhunagar - Aruppukottai - Narikudi - Parthibanur Road, Gandhi Nagar, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5048721,
+      "lng": 78.1029144,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.6945184573256091",
+      "name": "Vijaya Hospital",
+      "address": "Vijaya Hospital, Virudhunagar, Srivilliputhur - Sivakasi - Virudhunagar - Aruppukottai - Narikudi - Parthibanur Road, Gandhi Nagar, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5049078,
+      "lng": 78.1032523,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.30029051179824273",
+      "name": "Vigneswar Hospital",
+      "address": "Vigneswar Hospital, South Car Street - Bus Stand Road, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5070532,
+      "lng": 78.0938499,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.5465135506444789",
+      "name": "Sri Ram Hospital -Sugasthala",
+      "address": "Sri Ram Hospital -Sugasthala, Pattapi ramar kovil street, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5070532,
+      "lng": 78.0953144,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.45509120194491515",
+      "name": "Vanni Hospital",
+      "address": "Vanni Hospital, Srivilliputhur - Sivakasi - Virudhunagar - Aruppukottai - Narikudi - Parthibanur Road, Gandhi Nagar, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.507182,
+      "lng": 78.097883,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "17760075184440.32162528728879314",
+      "name": "Vaani Hospital",
+      "address": "Vaani Hospital, Srivilliputhur - Sivakasi - Virudhunagar - Aruppukottai - Narikudi - Parthibanur Road, Gandhi Nagar, Aruppukkottai, Virudhunagar, Tamil Nadu, 626101, India",
+      "lat": 9.5071604,
+      "lng": 78.0980019,
+      "type": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "1776020517369",
+      "name": "Malai Arasan Kovil",
+      "address": "Malai Arasan Kovil, saliyar mariyamman kovil south st, Aruppukkottai, Virudhunagar, Tamil Nadu, 626100, India",
+      "lat": 9.507409,
+      "lng": 78.0861204,
+      "type": "place of worship",
+      "isDeleted": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "label": "Hospital",
+      "query": "hospital",
+      "isDeleted": false
+    },
+    {
+      "id": "2",
+      "label": "School",
+      "query": "school",
+      "isDeleted": false
+    },
+    {
+      "id": "4",
+      "label": "Bank & ATM",
+      "query": "bank",
+      "isDeleted": false
+    },
+    {
+      "id": "5",
+      "label": "Fuel Station",
+      "query": "gas station",
+      "isDeleted": false
+    },
+    {
+      "id": "7",
+      "label": "Police Station",
+      "query": "police",
+      "isDeleted": false
+    },
+    {
+      "id": "8",
+      "label": "Theatre",
+      "query": "theatre",
+      "isDeleted": false
+    },
+    {
+      "id": "fe35",
+      "label": "bus stop",
+      "query": "bus stop",
+      "isDeleted": false
+    },
+    {
+      "id": "fd2c",
+      "label": "Park",
+      "query": "park",
+      "isDeleted": false
+    },
+    {
+      "id": "8cda",
+      "label": "Temple",
+      "query": "temple",
+      "isDeleted": false
+    },
+    {
+      "id": "df90",
+      "label": "",
+      "query": "",
+      "isDeleted": true
+    }
+  ],
+  "uploads": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,212 @@
+:host { 
+    display: block; 
+    height: 100%;
+    width: 100%; 
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+/* --- Original Popup & Cluster Styles --- */
+::ng-deep .popup-image {
+    width: 200px;       
+    height: 150px;      
+    object-fit: cover;   
+    border-radius: 8px;  
+    margin-top: 8px;
+    display: block;
+}
+
+.marker-cluster { background-clip: padding-box; border-radius: 20px; }
+.marker-cluster div {
+    width: 30px; height: 30px; margin-left: 5px; margin-top: 5px;  
+    text-align: center; border-radius: 50%;
+    font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif;
+    color: #333; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.marker-cluster-small { background-color: rgba(181, 226, 140, 0.6); }
+.marker-cluster-small div { background-color: rgba(110, 204, 57, 0.6); }
+.marker-cluster-medium { background-color: rgba(241, 211, 87, 0.6); }
+.marker-cluster-medium div { background-color: rgba(240, 194, 12, 0.6); }
+.marker-cluster-large { background-color: rgba(253, 156, 115, 0.6); }
+.marker-cluster-large div { background-color: rgba(241, 128, 23, 0.6); }
+
+/* --- Panel Layout --- */
+.map-wrapper {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.settings-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    background: white !important; /* Ensure it stays visible over map */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.settings-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 320px;
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+    border-radius: 0; /* Full height panels look better with square edges */
+}
+
+.settings-panel.open {
+    transform: translateX(0);
+}
+
+.full-width {
+    width: 100%;
+}
+
+mat-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Reduced gap to fit more management items */
+}
+
+/* --- 🟢 NEW: Management & Trash Sections --- */
+
+.mgmt-section {
+    padding: 10px 0;
+}
+
+.section-label {
+    font-weight: 500;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.scroll-list {
+    max-height: 150px; /* Limits height so panel doesn't get too long */
+    overflow-y: auto;
+    margin-bottom: 10px;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar for the list */
+.scroll-list::-webkit-scrollbar { width: 4px; }
+.scroll-list::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+.mgmt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.add-cat-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.add-cat-row input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+}
+
+.add-cat-row input:focus { border-color: #3f51b5; }
+
+/* Trash Bin Specifics */
+.trash-text {
+    color: #d32f2f;
+}
+
+.trashed-item {
+    background: #fff5f5;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    border-left: 3px solid #ffcdd2;
+}
+
+.cat-trash {
+    background: #f3e5f5;
+    border-left: 3px solid #ce93d8;
+}
+
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+}
+
+.small-btn {
+    font-size: 12px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+}
+
+.toggle-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 5px 0;
+}
+.trash-header {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 8px;
+}
+
+.trash-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.trash-tabs button {
+  flex: 1;
+  font-size: 11px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  padding: 0 5px !important;
+}
+
+.active-tab {
+  background-color: #3f51b5 !important;
+  color: white !important;
+  border: none !important;
+}
+
+.action-btns {
+  display: flex;
+  gap: 2px;
+}
+
+.empty-trash-msg {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  padding: 10px 0;
+}
+
+.bulk-actions {
+  display: flex;
+  gap: 4px;
+}
