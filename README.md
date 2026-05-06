@@ -29,7 +29,7 @@ The component provides map rendering, route navigation, geolocation support, nea
 | Frontend | Angular, TypeScript, HTML5, CSS3 |
 | UI Components | Angular Material |
 | Mapping | Leaflet.js, OpenStreetMap |
-| APIs | Nominatim Geocoding API, OSRM Routing API |
+| APIs | Nominatim Geocoding API |
 
 ---
 
